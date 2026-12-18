@@ -9,7 +9,7 @@ export type SleepTypeId =
   | 'irregular'
   | 'balanced';
 
-export type AppView = 'landing' | 'quiz' | 'loading' | 'result' | 'promo';
+export type AppView = 'landing' | 'quiz' | 'loading' | 'result' | 'sleepType' | 'promo';
 
 export interface QuestionOption {
   num: string;
@@ -40,8 +40,10 @@ export interface ScoreTier {
 export interface SleepTypeInfo {
   id: SleepTypeId;
   name: string;
+  image: string;
   feature: string;
   tip: string;
+  habits: [string, string, string];
 }
 
 export interface BreakdownItem {
@@ -58,5 +60,6 @@ export interface SleepResult {
   scores: number[];
   tier: ScoreTier;
   sleepType: SleepTypeInfo;
+  recommendedTypeId: SleepTypeId;
   breakdown: BreakdownItem[];
 }

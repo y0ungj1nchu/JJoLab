@@ -44,7 +44,8 @@ function drawCanvasStar(
 
 function renderCardCanvas(
   result: SleepResult,
-  charImgElement: HTMLImageElement | null
+  charImgElement: HTMLImageElement | null,
+  typeImgElement: HTMLImageElement | null = null
 ): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
@@ -65,7 +66,7 @@ function renderCardCanvas(
   ctx.fillStyle = '#4E382E';
   ctx.font = '800 34px NanumSquareRound, Noto Sans KR, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('JJo Lab (쪼렙)', 72, 92);
+  ctx.fillText('JJo Lab (쪼랩)', 72, 92);
 
   drawRoundedRect(ctx, 756, 50, 252, 58, 29);
   ctx.fillStyle = '#FFFDF7';
@@ -165,20 +166,50 @@ function renderCardCanvas(
   ctx.lineWidth = 2.5;
   ctx.stroke();
 
-  ctx.textAlign = 'left';
-  ctx.fillStyle = '#6E53AD';
-  ctx.font = '800 21px NanumSquareRound, Noto Sans KR, sans-serif';
-  ctx.fillText('내 수면 유형', 142, 793);
+  if (typeImgElement) {
+    const thumbX = 124;
+    const thumbY = 770;
+    const thumbSize = 76;
+    ctx.save();
+    drawRoundedRect(ctx, thumbX, thumbY, thumbSize, thumbSize, 18);
+    ctx.clip();
+    ctx.drawImage(typeImgElement, thumbX, thumbY, thumbSize, thumbSize);
+    ctx.restore();
 
-  drawCanvasStar(ctx, 155, 827, 13, 6);
-  ctx.fillStyle = '#4E382E';
-  ctx.font = '800 32px NanumSquareRound, Noto Sans KR, sans-serif';
-  ctx.fillText(result.sleepType.name, 180, 838);
+    drawRoundedRect(ctx, thumbX, thumbY, thumbSize, thumbSize, 18);
+    ctx.strokeStyle = '#D7C7FA';
+    ctx.lineWidth = 2;
+    ctx.stroke();
 
-  ctx.textAlign = 'right';
-  ctx.fillStyle = '#76617B';
-  ctx.font = '700 23px NanumSquareRound, Noto Sans KR, sans-serif';
-  ctx.fillText(result.sleepType.feature, 938, 836);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#6E53AD';
+    ctx.font = '800 20px NanumSquareRound, Noto Sans KR, sans-serif';
+    ctx.fillText('내 수면 유형', 218, 795);
+
+    ctx.fillStyle = '#4E382E';
+    ctx.font = '800 31px NanumSquareRound, Noto Sans KR, sans-serif';
+    ctx.fillText(result.sleepType.name, 218, 837);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#76617B';
+    ctx.font = '700 22px NanumSquareRound, Noto Sans KR, sans-serif';
+    ctx.fillText(result.sleepType.feature, 940, 835);
+  } else {
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#6E53AD';
+    ctx.font = '800 21px NanumSquareRound, Noto Sans KR, sans-serif';
+    ctx.fillText('내 수면 유형', 142, 793);
+
+    drawCanvasStar(ctx, 155, 827, 13, 6);
+    ctx.fillStyle = '#4E382E';
+    ctx.font = '800 32px NanumSquareRound, Noto Sans KR, sans-serif';
+    ctx.fillText(result.sleepType.name, 180, 838);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#76617B';
+    ctx.font = '700 23px NanumSquareRound, Noto Sans KR, sans-serif';
+    ctx.fillText(result.sleepType.feature, 938, 836);
+  }
 
   // 5-Axis Radar Chart on Card
   ctx.textAlign = 'center';
@@ -301,14 +332,17 @@ function loadImageForCanvas(src: string): Promise<HTMLImageElement | null> {
 }
 
 export async function downloadResultCard(result: SleepResult): Promise<void> {
-  const loadedImg = await loadImageForCanvas(result.tier.image);
+  const [loadedCharImg, loadedTypeImg] = await Promise.all([
+    loadImageForCanvas(result.tier.image),
+    loadImageForCanvas(result.sleepType.image),
+  ]);
   let dataUrl = '';
 
   try {
-    const canvas = renderCardCanvas(result, loadedImg);
+    const canvas = renderCardCanvas(result, loadedCharImg, loadedTypeImg);
     dataUrl = canvas.toDataURL('image/png');
   } catch {
-    const fallbackCanvas = renderCardCanvas(result, null);
+    const fallbackCanvas = renderCardCanvas(result, null, null);
     dataUrl = fallbackCanvas.toDataURL('image/png');
   }
 

@@ -30,7 +30,7 @@ export function LandingView({ onStart, onHome }: LandingViewProps) {
           <span className="brand-logo__icon" aria-hidden="true">
             <FlaskLogoIcon />
           </span>
-          <span className="brand-logo__text">JJo Lab (쪼렙)</span>
+          <span className="brand-logo__text">JJo Lab (쪼랩)</span>
         </button>
 
         <span className="lab-badge">
@@ -53,9 +53,9 @@ export function LandingView({ onStart, onHome }: LandingViewProps) {
         <h1 className="hero-title">
           오늘 밤 내 수면,
           <br />
-          몇 점짜리 쪼렙일까?
+          몇 점짜리 쪼랩일까?
         </h1>
-        <p className="hero-sub">5가지 질문으로 만나는 나만의 쪼렙 캐릭터</p>
+        <p className="hero-sub">5가지 질문으로 만나는 나만의 쪼랩 캐릭터</p>
       </div>
 
       <div className="hero-spacer" aria-hidden="true" />

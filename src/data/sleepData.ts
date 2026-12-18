@@ -136,49 +136,94 @@ export const SLEEP_TYPES: SleepTypeInfo[] = [
   {
     id: 'owl',
     name: '올빼미형',
+    image: 'assets/type-owl.png',
     feature: '밤늦게까지 깨어 있는 것을 선호',
     tip: '자기 1시간 전 조명 낮추기',
+    habits: [
+      '자기 1시간 전 실내 조명 어둡게 낮추기',
+      '내일 할 일은 잠들기 전에 미리 메모하기',
+      '취침 알람을 맞춰 잠드는 시간 앞당기기',
+    ],
   },
   {
     id: 'bed-phone',
     name: '침대와 한 몸형',
+    image: 'assets/type-bed-phone.png',
     feature: '침대에서 스마트폰을 오래 사용',
     tip: '스마트폰은 침대 밖에서 충전하기',
+    habits: [
+      '스마트폰 충전기를 침대 밖 책상에 두기',
+      '취침 30분 전 방해 금지 모드 켜기',
+      '침대에서는 영상 대신 가벼운 스트레칭하기',
+    ],
   },
   {
     id: 'weekend-binge',
     name: '주말 몰아자기형',
+    image: 'assets/type-weekend-binge.png',
     feature: '평일 수면 부족을 주말에 보충',
     tip: '주말에도 평소보다 1시간 내 기상',
+    habits: [
+      '주말에도 평소보다 1시간 이내에 기상하기',
+      '낮잠은 오후 3시 이전 20분 이내로 제한하기',
+      '평일 수면 시간을 30분씩 조금 더 확보하기',
+    ],
   },
   {
     id: 'worried-sheep',
     name: '걱정 많은 양형',
+    image: 'assets/type-worried-sheep.png',
     feature: '잠자리에 누우면 생각이 많아짐',
     tip: '침실 어둡게 하고 1분 복식호흡',
+    habits: [
+      '침실의 빛·소음·온도를 쾌적하게 맞추기',
+      '누워서 4초 들이마시고 6초 내쉬는 호흡하기',
+      '생각이 많을 땐 노트에 짧게 적고 덮어두기',
+    ],
   },
   {
     id: 'caffeine',
     name: '카페인 의존형',
+    image: 'assets/type-caffeine.png',
     feature: '피곤함을 커피로 해결',
     tip: '오후 2시 이후엔 디카페인 마시기',
+    habits: [
+      '오후 2시 이후엔 디카페인이나 허브티 마시기',
+      '오후 피곤함은 커피 대신 짧은 산책으로 풀기',
+      '에너지 음료·초콜릿 등 숨은 카페인 줄이기',
+    ],
   },
   {
     id: 'irregular',
     name: '불규칙 생활형',
+    image: 'assets/type-irregular.png',
     feature: '매일 취침 및 기상시간이 다름',
     tip: '매일 같은 시간에 일어나 햇빛 쬐기',
+    habits: [
+      '취침보다 기상 시간을 매일 일정하게 고정하기',
+      '일어나자마자 10분 이상 아침 햇빛 쬐기',
+      '잠들기 전 나만의 짧은 취침 루틴 만들기',
+    ],
   },
 ];
 
 export const BALANCED_TYPE: SleepTypeInfo = {
   id: 'balanced',
   name: '균형 잡힌 꿀잠 리듬',
+  image: 'assets/type-balanced.png',
   feature: '모든 수면 습관이 안정적으로 균형을 이루고 있어요',
   tip: '지금의 황금 수면 루틴 유지하기',
+  habits: [
+    '지금의 규칙적인 취침·기상 리듬 유지하기',
+    '쾌적한 침실 환경과 카페인 관리 이어가기',
+    '가끔 흐트러져도 다음 날 바로 리듬 되찾기',
+  ],
 };
 
-function findSleepTypeById(id: SleepTypeId): SleepTypeInfo {
+export function findSleepTypeById(id: SleepTypeId): SleepTypeInfo {
+  if (id === 'balanced') {
+    return BALANCED_TYPE;
+  }
   return SLEEP_TYPES.find((item) => item.id === id) ?? SLEEP_TYPES[0];
 }
 
@@ -248,6 +293,7 @@ export function evaluateSleepResult(answers: number[]): SleepResult {
     scores,
     tier,
     sleepType,
+    recommendedTypeId: sleepType.id,
     breakdown,
   };
 }

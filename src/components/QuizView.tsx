@@ -107,7 +107,7 @@ export function QuizView({
       </div>
 
       <footer className="quiz-footer">
-        <p className="disclaimer-short">솔직하게 답할수록 내 쪼렙 캐릭터가 정확해져요.</p>
+        <p className="disclaimer-short">솔직하게 답할수록 내 쪼랩 캐릭터가 정확해져요.</p>
       </footer>
     </section>
   );

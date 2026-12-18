@@ -33,7 +33,7 @@ export async function shareResult(
 ): Promise<'shared' | 'copied' | 'cancelled' | 'failed'> {
   const shareUrl = window.location.href;
   const summaryText =
-    `[JJo Lab (쪼렙) · LAB 01 수면]\n` +
+    `[JJo Lab (쪼랩) · LAB 01 수면]\n` +
     `내 수면 점수는 ${result.total}점 (${result.tier.level})!\n` +
     `결과: ${result.tier.name} · ${result.tier.characterName}\n` +
     `내 수면 유형: ${result.sleepType.name}\n` +
@@ -42,7 +42,7 @@ export async function shareResult(
   if (navigator.share) {
     try {
       await navigator.share({
-        title: 'JJo Lab (쪼렙) · LAB 01 수면 연구 결과',
+        title: 'JJo Lab (쪼랩) · LAB 01 수면 연구 결과',
         text: summaryText,
         url: shareUrl,
       });

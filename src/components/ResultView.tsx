@@ -7,15 +7,14 @@ import {
   RefreshIcon,
   SaveCardIcon,
   SharePlaneIcon,
-  SleepTypeIcon,
   TierIcon,
-  TipBulbIcon,
 } from './Icons';
 import { RadarChart } from './RadarChart';
 
 interface ResultViewProps {
   result: SleepResult;
   onHome: () => void;
+  onOpenSleepType: () => void;
   onOpenPromo: () => void;
   onSaveCard: () => void;
   onShare: () => void;
@@ -25,6 +24,7 @@ interface ResultViewProps {
 export function ResultView({
   result,
   onHome,
+  onOpenSleepType,
   onOpenPromo,
   onSaveCard,
   onShare,
@@ -52,7 +52,7 @@ export function ResultView({
           <span className="brand-logo__icon" aria-hidden="true">
             <FlaskLogoIcon />
           </span>
-          <span className="brand-logo__text">JJo Lab (쪼렙)</span>
+          <span className="brand-logo__text">JJo Lab (쪼랩)</span>
         </button>
 
         <span className="lab-badge lab-badge--sm">
@@ -103,31 +103,30 @@ export function ResultView({
               </div>
             </article>
 
-            {/* Weakest-Habit Sleep Type Card */}
-            <article className="result-card result-card--type">
-              <div className="card-section-head">
-                <span className="section-eyebrow">내 수면 유형</span>
-              </div>
-              <div className="sleep-type-banner">
-                <span className="sleep-type-emoji" id="res-type-emoji" aria-hidden="true">
-                  <SleepTypeIcon id={sleepType.id} />
+            {/* Sleep Type Page Entry Banner Button */}
+            <button
+              type="button"
+              id="btn-open-sleep-type"
+              className="type-cta-banner"
+              onClick={onOpenSleepType}
+            >
+              <span className="type-cta-banner__icon" id="res-type-emoji" aria-hidden="true">
+                <img
+                  src={sleepType.image}
+                  alt={sleepType.name}
+                  className="type-cta-banner__thumb"
+                />
+              </span>
+              <span className="type-cta-banner__text">
+                <span className="type-cta-banner__eyebrow">내 수면 유형 자세히 보기</span>
+                <span className="type-cta-banner__title" id="res-type-name">
+                  {sleepType.name}
                 </span>
-                <div className="sleep-type-info">
-                  <h3 className="sleep-type-name" id="res-type-name">
-                    {sleepType.name}
-                  </h3>
-                  <p className="sleep-type-feature" id="res-type-feature">
-                    {sleepType.feature}
-                  </p>
-                </div>
-              </div>
-              <p className="sleep-type-tip" id="res-type-tip">
-                <span className="tip-icon" aria-hidden="true">
-                  <TipBulbIcon />
-                </span>
-                <span id="res-type-tip-text">{sleepType.tip}</span>
-              </p>
-            </article>
+              </span>
+              <span className="type-cta-banner__arrow" aria-hidden="true">
+                →
+              </span>
+            </button>
           </div>
 
           <div className="result-col result-col--right">
@@ -157,7 +156,7 @@ export function ResultView({
                   </span>
                   <span>우리 어플을 소개합니다</span>
                 </span>
-                <span className="promo-cta-banner__title">JJo Lab (쪼렙) 앱 구경하기</span>
+                <span className="promo-cta-banner__title">JJo Lab (쪼랩) 앱 구경하기</span>
               </span>
               <span className="promo-cta-banner__arrow" aria-hidden="true">
                 →

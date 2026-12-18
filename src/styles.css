@@ -444,6 +444,13 @@ img {
   transform: scale(0.96);
 }
 
+.btn-back--icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
 .step-pill {
   min-width: 52px;
   text-align: center;
@@ -1112,7 +1119,8 @@ img {
   background: #EC7A9C;
 }
 
-/* Result -> App Promo Banner Button */
+/* Result -> Sleep Type & App Promo Banner Buttons */
+.type-cta-banner,
 .promo-cta-banner {
   width: 100%;
   padding: 13px 15px;
@@ -1127,13 +1135,15 @@ img {
   transition: transform 0.14s ease, box-shadow 0.16s ease;
 }
 
+.type-cta-banner:active,
 .promo-cta-banner:active {
   transform: scale(0.985);
 }
 
+.type-cta-banner__icon,
 .promo-cta-banner__icon {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 13px;
   background: linear-gradient(145deg, #E4D7FD 0%, #FFFDF7 100%);
   border: 1.6px solid #D2C0FA;
@@ -1141,6 +1151,19 @@ img {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.type-cta-banner__thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.type-cta-banner__icon svg {
+  width: 32px;
+  height: 32px;
 }
 
 .promo-cta-banner__icon svg {
@@ -1148,6 +1171,7 @@ img {
   height: 24px;
 }
 
+.type-cta-banner__text,
 .promo-cta-banner__text {
   flex: 1;
   min-width: 0;
@@ -1155,6 +1179,7 @@ img {
   flex-direction: column;
 }
 
+.type-cta-banner__eyebrow,
 .promo-cta-banner__eyebrow {
   font-size: 11.5px;
   font-weight: 800;
@@ -1162,6 +1187,29 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+}
+
+.type-cta-banner__title,
+.promo-cta-banner__title {
+  margin-top: 2px;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink-brown);
+}
+
+.type-cta-banner__arrow,
+.promo-cta-banner__arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--cta-brown);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .inline-icon {
@@ -1202,25 +1250,251 @@ img {
   flex-shrink: 0;
 }
 
-.promo-cta-banner__title {
-  margin-top: 2px;
-  font-size: 15px;
+/* ==================== 4B. SLEEP TYPE PAGE ==================== */
+#view-sleep-type {
+  background:
+    radial-gradient(circle at 86% 12%, rgba(255, 225, 125, 0.34), transparent 34%),
+    radial-gradient(circle at 12% 84%, rgba(247, 178, 196, 0.28), transparent 38%),
+    linear-gradient(180deg, #DFD3FB 0%, #F2ECFF 48%, #FDEEE5 100%);
+}
+
+.type-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 6px 18px max(18px, env(safe-area-inset-bottom));
+}
+
+.type-page {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.type-selector {
+  background: rgba(255, 253, 247, 0.88);
+  border: 1.8px solid var(--border-lavender);
+  border-radius: 20px;
+  padding: 11px 12px;
+  box-shadow: 0 8px 20px rgba(102, 74, 158, 0.08);
+}
+
+.type-selector__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.type-selector__label {
+  font-size: 12.5px;
   font-weight: 800;
   color: var(--ink-brown);
 }
 
-.promo-cta-banner__arrow {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--cta-brown);
-  color: #FFFFFF;
-  font-size: 14px;
+.type-selector__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.type-chip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 5px 7px;
+  border-radius: 15px;
+  background: #FAF7FF;
+  border: 1.6px solid #E5DAFA;
+  color: var(--ink-sub);
+  transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.type-chip:active {
+  transform: scale(0.97);
+}
+
+.type-chip.is-selected {
+  background: linear-gradient(155deg, #EFE5FF 0%, #FFF7DC 100%);
+  border-color: #9C7FE3;
+  box-shadow: 0 6px 14px rgba(120, 92, 186, 0.2);
+  color: var(--ink-brown);
+}
+
+.type-chip__rec {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #FFF1BD;
+  border: 1px solid #DFB74E;
+  font-size: 9.5px;
   font-weight: 800;
+  color: #6B5120;
+  line-height: 1.3;
+}
+
+.type-chip__thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1.5px solid #DDD0F9;
+  display: block;
+}
+
+.type-chip__name {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.22;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.type-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.type-spotlight-card,
+.type-habits-card {
+  background: var(--surface-card);
+  border: 2px solid var(--border-lavender);
+  border-radius: 24px;
+  padding: 16px 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.type-spotlight-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.type-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: #FFF6D6;
+  border: 1.5px solid #E8C76A;
+  font-size: 12px;
+  font-weight: 800;
+  color: #6B5120;
+}
+
+.type-illust-frame {
+  width: 158px;
+  height: 158px;
+  margin-top: 12px;
+  padding: 5px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #F4EEFF 0%, #FFF7DB 100%);
+  border: 2.5px solid #DDD0F9;
+  box-shadow: 0 12px 26px rgba(138, 111, 209, 0.16);
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.type-illust-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 22px;
+  display: block;
+}
+
+.type-hero-name {
+  margin-top: 12px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink-brown);
+}
+
+.type-hero-feature {
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-sub);
+}
+
+.type-spotlight-tip {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.type-focus-chip {
+  margin-top: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #FFE8EF;
+  border: 1px solid #F5B7C9;
+  font-size: 12px;
+  font-weight: 800;
+  color: #A63F5F;
+}
+
+.type-habits-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.type-habit-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 15px;
+  background: #FAF7FF;
+  border: 1.5px solid #E7DCFC;
+}
+
+.type-habit-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #EFE6FF;
+  border: 1.5px solid #D2C0FA;
+  font-size: 12px;
+  font-weight: 800;
+  color: #694CA8;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+.type-habit-text {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--ink-brown);
+}
+
+.type-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.btn-type-back-secondary {
+  min-height: 48px;
+  font-size: 14.5px;
+  border-radius: 16px;
 }
 
 /* ==================== 5. APP PROMO VIEW ==================== */
@@ -1653,6 +1927,69 @@ img {
   .result-footer {
     grid-column: 1 / -1;
     padding: 2px 0 0;
+  }
+
+  /* 3B. Desktop 2-Column Sleep Type Page */
+  .type-header {
+    padding: 18px 28px 10px;
+  }
+
+  .type-scroll {
+    padding: 10px 28px 24px;
+  }
+
+  .type-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 22px;
+    align-items: start;
+    align-content: center;
+  }
+
+  .type-selector {
+    grid-column: 1 / -1;
+    padding: 12px 14px;
+  }
+
+  .type-selector__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .type-selector__grid.is-seven {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .type-chip {
+    padding: 9px 6px 8px;
+  }
+
+  .type-chip:hover {
+    border-color: #BCA4EF;
+    transform: translateY(-1px);
+  }
+
+  .type-chip__thumb {
+    width: 40px;
+    height: 40px;
+  }
+
+  .type-chip__name {
+    font-size: 11.5px;
+  }
+
+  .type-illust-frame {
+    width: 180px;
+    height: 180px;
+  }
+
+  .type-col {
+    gap: 14px;
+  }
+
+  .type-spotlight-card,
+  .type-habits-card {
+    padding: 20px 20px;
   }
 
   /* 4. Desktop 2-Column App Promo Showcase */

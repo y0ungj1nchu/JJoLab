@@ -4,8 +4,16 @@ import { LoadingView } from './components/LoadingView';
 import { PromoView } from './components/PromoView';
 import { QuizView } from './components/QuizView';
 import { ResultView } from './components/ResultView';
-import { QUESTIONS, SCORE_TIERS, evaluateSleepResult } from './data/sleepData';
-import type { AppView, SleepResult } from './types/sleep';
+import { SleepTypeView } from './components/SleepTypeView';
+import {
+  BALANCED_TYPE,
+  QUESTIONS,
+  SCORE_TIERS,
+  SLEEP_TYPES,
+  evaluateSleepResult,
+  findSleepTypeById,
+} from './data/sleepData';
+import type { AppView, SleepResult, SleepTypeId } from './types/sleep';
 import { downloadResultCard } from './utils/resultCardCanvas';
 import { shareResult } from './utils/share';
 
@@ -29,10 +37,14 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    // Preload all 5 character portraits so result screen displays instantaneously
-    SCORE_TIERS.forEach((tier) => {
+    // Preload all 5 character portraits and 7 sleep-type illustrations
+    [
+      ...SCORE_TIERS.map((tier) => tier.image),
+      ...SLEEP_TYPES.map((type) => type.image),
+      BALANCED_TYPE.image,
+    ].forEach((src) => {
       const img = new Image();
-      img.src = tier.image;
+      img.src = src;
     });
 
     return () => {
@@ -162,10 +174,24 @@ export function App() {
             <ResultView
               result={result}
               onHome={handleGoHome}
+              onOpenSleepType={() => setView('sleepType')}
               onOpenPromo={() => setView('promo')}
               onSaveCard={handleSaveCard}
               onShare={handleShare}
               onRestart={handleStartQuiz}
+            />
+          )}
+
+          {view === 'sleepType' && result && (
+            <SleepTypeView
+              result={result}
+              onSelectSleepType={(typeId: SleepTypeId) => {
+                setResult((prev) =>
+                  prev ? { ...prev, sleepType: findSleepTypeById(typeId) } : prev
+                );
+              }}
+              onBackToResult={() => setView('result')}
+              onOpenPromo={() => setView('promo')}
             />
           )}
 

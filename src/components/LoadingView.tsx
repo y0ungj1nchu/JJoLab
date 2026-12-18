@@ -31,7 +31,7 @@ export function LoadingView({ statusText }: LoadingViewProps) {
         <h2 className="loading-title" id="loading-status">
           {statusText}
         </h2>
-        <p className="loading-sub">잠시만 기다리면 나만의 쪼렙 캐릭터가 등장해요!</p>
+        <p className="loading-sub">잠시만 기다리면 나만의 쪼랩 캐릭터가 등장해요!</p>
       </div>
     </section>
   );

@@ -28,12 +28,23 @@ export function PromoView({ onBackToResult, onRestart }: PromoViewProps) {
         <button
           type="button"
           id="btn-promo-back"
-          className="btn-back"
+          className="btn-back btn-back--icon"
           onClick={onBackToResult}
           aria-label="결과로 돌아가기"
         >
-          <span aria-hidden="true">←</span>
-          <span>결과로</span>
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
         </button>
 
         <span className="lab-badge lab-badge--sm">
@@ -55,12 +66,12 @@ export function PromoView({ onBackToResult, onRestart }: PromoViewProps) {
               <h2 className="promo-hero__title">
                 매일 10초 수면 기록,
                 <br />
-                JJo Lab (쪼렙) 앱
+                JJo Lab (쪼랩) 앱
               </h2>
-              <p className="promo-hero__sub">작은 습관으로 나만의 쪼렙 캐릭터를 키워보세요</p>
+              <p className="promo-hero__sub">작은 습관으로 나만의 쪼랩 캐릭터를 키워보세요</p>
             </div>
 
-            <div className="promo-showcase" aria-label="쪼렙 캐릭터 성장 단계">
+            <div className="promo-showcase" aria-label="쪼랩 캐릭터 성장 단계">
               <div className="growth-track">
                 <div className="growth-step">
                   <div className="growth-avatar">
@@ -117,14 +128,14 @@ export function PromoView({ onBackToResult, onRestart }: PromoViewProps) {
                   <PromoGrowthIcon />
                 </span>
                 <div className="promo-row__body">
-                  <h4 className="promo-row__title">쪼렙 캐릭터 성장</h4>
+                  <h4 className="promo-row__title">쪼랩 캐릭터 성장</h4>
                   <p className="promo-row__desc">꾸준히 실천할수록 내 캐릭터가 레벨업</p>
                 </div>
               </li>
             </ul>
 
             <div className="promo-bottom">
-              <p className="promo-closing-note">오늘도 쪼렙답게, JJo Lab 앱과 꿀잠을 연구해 보세요!</p>
+              <p className="promo-closing-note">오늘도 쪼랩답게, JJo Lab 앱과 꿀잠을 연구해 보세요!</p>
               <button
                 type="button"
                 id="btn-promo-to-result"

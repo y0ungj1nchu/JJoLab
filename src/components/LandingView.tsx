@@ -1,5 +1,6 @@
 import {
   BadgeStarIcon,
+  ChevronRightIcon,
   FlaskLogoIcon,
   HeroMoonIcon,
   HeroSparkleIcon,
@@ -64,7 +65,7 @@ export function LandingView({ onStart, onHome }: LandingViewProps) {
         <button type="button" id="btn-start" className="btn-primary btn-cta" onClick={onStart}>
           <span>수면 연구 시작하기</span>
           <span className="btn-cta__arrow" aria-hidden="true">
-            →
+            <ChevronRightIcon size={18} />
           </span>
         </button>
         <p className="disclaimer-short">본 테스트는 웰니스 참고용이며 의학적 진단이 아닙니다.</p>

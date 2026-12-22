@@ -1,5 +1,4 @@
 import {
-  LoadingFlaskIcon,
   OrbitMoonIcon,
   OrbitSparkleIcon,
   OrbitStarIcon,
@@ -24,7 +23,19 @@ export function LoadingView({ statusText }: LoadingViewProps) {
             <OrbitMoonIcon />
           </span>
           <div className="loading-flask">
-            <LoadingFlaskIcon />
+            <img
+              src="assets/loading-flask-empty.svg"
+              alt=""
+              className="loading-flask__img loading-flask__img--empty"
+            />
+            <img
+              src="assets/loading-flask-full.svg"
+              alt=""
+              className="loading-flask__img loading-flask__img--fill"
+            />
+            <span className="loading-flask__drop loading-flask__drop--1" />
+            <span className="loading-flask__drop loading-flask__drop--2" />
+            <span className="loading-flask__drop loading-flask__drop--3" />
           </div>
         </div>
         <p className="loading-badge">JJo Lab 수면 연구실 분석 중</p>

@@ -37,11 +37,13 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    // Preload all 5 character portraits and 7 sleep-type illustrations
+    // Preload all 5 character portraits, 7 sleep-type illustrations, and 2 loading flask SVGs
     [
       ...SCORE_TIERS.map((tier) => tier.image),
       ...SLEEP_TYPES.map((type) => type.image),
       BALANCED_TYPE.image,
+      'assets/loading-flask-empty.svg',
+      'assets/loading-flask-full.svg',
     ].forEach((src) => {
       const img = new Image();
       img.src = src;
@@ -92,7 +94,7 @@ export function App() {
         const evaluated = evaluateSleepResult(finalAnswers);
         setResult(evaluated);
         setView('result');
-      }, 1100);
+      }, 1650);
 
       timersRef.current.push(t);
     },

@@ -25,6 +25,24 @@ export function FlaskLogoIcon() {
   );
 }
 
+export function ChevronRightIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M9 18l6-6-6-6" />
+    </svg>
+  );
+}
+
 export function BadgeStarIcon() {
   return (
     <svg className="lab-badge__star" viewBox="0 0 20 20" fill="none" aria-hidden="true">

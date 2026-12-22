@@ -1,10 +1,8 @@
 import { useEffect, useRef } from 'react';
 import {
   BadgeStarIcon,
+  ChevronRightIcon,
   InlineSparkleIcon,
-  PromoCheckIcon,
-  PromoGrowthIcon,
-  PromoRadarIcon,
   RefreshIcon,
 } from './Icons';
 
@@ -80,7 +78,7 @@ export function PromoView({ onBackToResult, onRestart }: PromoViewProps) {
                   <span className="growth-lvl">Lv.1</span>
                 </div>
                 <span className="growth-arrow" aria-hidden="true">
-                  →
+                  <ChevronRightIcon size={18} />
                 </span>
                 <div className="growth-step">
                   <div className="growth-avatar">
@@ -89,7 +87,7 @@ export function PromoView({ onBackToResult, onRestart }: PromoViewProps) {
                   <span className="growth-lvl">Lv.3</span>
                 </div>
                 <span className="growth-arrow" aria-hidden="true">
-                  →
+                  <ChevronRightIcon size={18} />
                 </span>
                 <div className="growth-step">
                   <div className="growth-avatar growth-avatar--max">
@@ -105,7 +103,7 @@ export function PromoView({ onBackToResult, onRestart }: PromoViewProps) {
             <ul className="promo-list">
               <li className="promo-row">
                 <span className="promo-row__icon" aria-hidden="true">
-                  <PromoCheckIcon />
+                  <img src="assets/promo-check.svg" alt="" className="promo-row__img" />
                 </span>
                 <div className="promo-row__body">
                   <h4 className="promo-row__title">10초 수면 체크</h4>
@@ -115,7 +113,7 @@ export function PromoView({ onBackToResult, onRestart }: PromoViewProps) {
 
               <li className="promo-row">
                 <span className="promo-row__icon" aria-hidden="true">
-                  <PromoRadarIcon />
+                  <img src="assets/promo-radar.svg" alt="" className="promo-row__img" />
                 </span>
                 <div className="promo-row__body">
                   <h4 className="promo-row__title">수면 레이더 리포트</h4>
@@ -125,7 +123,7 @@ export function PromoView({ onBackToResult, onRestart }: PromoViewProps) {
 
               <li className="promo-row">
                 <span className="promo-row__icon" aria-hidden="true">
-                  <PromoGrowthIcon />
+                  <img src="assets/promo-growth.svg" alt="" className="promo-row__img" />
                 </span>
                 <div className="promo-row__body">
                   <h4 className="promo-row__title">쪼랩 캐릭터 성장</h4>

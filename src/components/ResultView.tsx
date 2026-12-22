@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { SleepResult } from '../types/sleep';
 import {
   BadgeStarIcon,
+  ChevronRightIcon,
   FlaskLogoIcon,
   InlineSparkleIcon,
   RefreshIcon,
@@ -124,7 +125,7 @@ export function ResultView({
                 </span>
               </span>
               <span className="type-cta-banner__arrow" aria-hidden="true">
-                →
+                <ChevronRightIcon size={15} />
               </span>
             </button>
           </div>
@@ -159,7 +160,7 @@ export function ResultView({
                 <span className="promo-cta-banner__title">JJo Lab (쪼랩) 앱 구경하기</span>
               </span>
               <span className="promo-cta-banner__arrow" aria-hidden="true">
-                →
+                <ChevronRightIcon size={15} />
               </span>
             </button>
 

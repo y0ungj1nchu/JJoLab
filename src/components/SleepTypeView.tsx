@@ -3,6 +3,7 @@ import { BALANCED_TYPE, SLEEP_TYPES } from '../data/sleepData';
 import type { SleepResult, SleepTypeId } from '../types/sleep';
 import {
   BadgeStarIcon,
+  ChevronRightIcon,
   InlineSparkleIcon,
   TipBulbIcon,
 } from './Icons';
@@ -162,7 +163,7 @@ export function SleepTypeView({
               >
                 <span>우리 어플 구경하기</span>
                 <span className="btn-cta__arrow" aria-hidden="true">
-                  →
+                  <ChevronRightIcon size={18} />
                 </span>
               </button>
               <button

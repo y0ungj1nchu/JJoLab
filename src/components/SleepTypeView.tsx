@@ -102,39 +102,41 @@ export function SleepTypeView({
 
           <div className="type-col type-col--left">
             <article className="type-spotlight-card">
-              <span className="type-eyebrow-pill" id="type-eyebrow-label">
-                <span className="inline-icon" aria-hidden="true">
-                  <InlineSparkleIcon strokeColor="#6B5120" />
+              <div key={sleepType.id} className="type-spotlight-inner type-swap-animate">
+                <span className="type-eyebrow-pill" id="type-eyebrow-label">
+                  <span className="inline-icon" aria-hidden="true">
+                    <InlineSparkleIcon strokeColor="#6B5120" />
+                  </span>
+                  <span>{isRecommended ? '내 추천 수면 유형' : '내가 선택한 수면 유형'}</span>
                 </span>
-                <span>{isRecommended ? '내 추천 수면 유형' : '내가 선택한 수면 유형'}</span>
-              </span>
 
-              <div className="type-illust-frame">
-                <img
-                  id="type-page-img"
-                  src={sleepType.image}
-                  alt={`${sleepType.name} 일러스트`}
-                  className="type-illust-frame__img"
-                />
+                <div className="type-illust-frame">
+                  <img
+                    id="type-page-img"
+                    src={sleepType.image}
+                    alt={`${sleepType.name} 일러스트`}
+                    className="type-illust-frame__img"
+                  />
+                </div>
+
+                <h2 className="type-hero-name" id="type-page-name">
+                  {sleepType.name}
+                </h2>
+                <p className="type-hero-feature" id="type-page-feature">
+                  {sleepType.feature}
+                </p>
+
+                <p className="sleep-type-tip type-spotlight-tip">
+                  <span className="tip-icon" aria-hidden="true">
+                    <TipBulbIcon />
+                  </span>
+                  <span>{sleepType.tip}</span>
+                </p>
+
+                <span className="type-focus-chip" id="type-focus-chip">
+                  {focusSummary}
+                </span>
               </div>
-
-              <h2 className="type-hero-name" id="type-page-name">
-                {sleepType.name}
-              </h2>
-              <p className="type-hero-feature" id="type-page-feature">
-                {sleepType.feature}
-              </p>
-
-              <p className="sleep-type-tip type-spotlight-tip">
-                <span className="tip-icon" aria-hidden="true">
-                  <TipBulbIcon />
-                </span>
-                <span>{sleepType.tip}</span>
-              </p>
-
-              <span className="type-focus-chip" id="type-focus-chip">
-                {focusSummary}
-              </span>
             </article>
           </div>
 
@@ -144,7 +146,7 @@ export function SleepTypeView({
                 <span className="section-eyebrow">오늘 밤부터 실천해 보세요</span>
                 <span className="section-subnote">추천 습관 3가지</span>
               </div>
-              <ul className="type-habits-list">
+              <ul key={sleepType.id} className="type-habits-list type-swap-animate">
                 {sleepType.habits.map((habit, idx) => (
                   <li key={habit} className="type-habit-item">
                     <span className="type-habit-num">{idx + 1}</span>

@@ -5,6 +5,7 @@ import { PromoView } from './components/PromoView';
 import { QuizView } from './components/QuizView';
 import { ResultView } from './components/ResultView';
 import { SleepTypeView } from './components/SleepTypeView';
+import { WellnessView } from './components/WellnessView';
 import {
   BALANCED_TYPE,
   QUESTIONS,
@@ -200,7 +201,15 @@ export function App() {
           {view === 'promo' && (
             <PromoView
               onBackToResult={() => setView('result')}
+              onOpenWellness={() => setView('wellness')}
               onRestart={handleStartQuiz}
+            />
+          )}
+
+          {view === 'wellness' && (
+            <WellnessView
+              onBackToPromo={() => setView('promo')}
+              onBackToResult={() => setView('result')}
             />
           )}
         </main>

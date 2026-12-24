@@ -27,12 +27,23 @@ export function QuizView({
         <button
           type="button"
           id="btn-prev"
-          className="btn-back"
+          className="btn-back btn-back--icon"
           onClick={onPrev}
           aria-label="이전 질문"
         >
-          <span aria-hidden="true">←</span>
-          <span>이전</span>
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
         </button>
 
         <span className="lab-badge lab-badge--sm">

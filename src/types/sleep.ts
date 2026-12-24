@@ -9,7 +9,14 @@ export type SleepTypeId =
   | 'irregular'
   | 'balanced';
 
-export type AppView = 'landing' | 'quiz' | 'loading' | 'result' | 'sleepType' | 'promo';
+export type AppView =
+  | 'landing'
+  | 'quiz'
+  | 'loading'
+  | 'result'
+  | 'sleepType'
+  | 'promo'
+  | 'wellness';
 
 export interface QuestionOption {
   num: string;

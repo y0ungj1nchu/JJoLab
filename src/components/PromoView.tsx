@@ -8,10 +8,15 @@ import {
 
 interface PromoViewProps {
   onBackToResult: () => void;
+  onOpenWellness: () => void;
   onRestart: () => void;
 }
 
-export function PromoView({ onBackToResult, onRestart }: PromoViewProps) {
+export function PromoView({
+  onBackToResult,
+  onOpenWellness,
+  onRestart,
+}: PromoViewProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -131,6 +136,24 @@ export function PromoView({ onBackToResult, onRestart }: PromoViewProps) {
                 </div>
               </li>
             </ul>
+
+            <button
+              type="button"
+              id="btn-open-wellness"
+              className="wellness-cta-banner"
+              onClick={onOpenWellness}
+            >
+              <span className="wellness-cta-banner__icon" aria-hidden="true">
+                <InlineSparkleIcon strokeColor="#6E53AD" />
+              </span>
+              <span className="wellness-cta-banner__text">
+                <span className="wellness-cta-banner__eyebrow">웰니스(Wellness) 알아보기</span>
+                <span className="wellness-cta-banner__title">8가지 웰니스 종류 보러가기</span>
+              </span>
+              <span className="wellness-cta-banner__arrow" aria-hidden="true">
+                <ChevronRightIcon size={15} />
+              </span>
+            </button>
 
             <div className="promo-bottom">
               <p className="promo-closing-note">오늘도 쪼랩답게, JJo Lab 앱과 꿀잠을 연구해 보세요!</p>
